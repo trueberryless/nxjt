@@ -95,7 +95,9 @@ export function parseCommandStr(commandStr: string): Command {
 function getCommandDefinitionFromKeyword(
   keyword: string
 ): [CommandType, CommandDefinition] | undefined {
-  const commandType = commandKeywordsMap.get(keyword as CommandKeyword);
+  const commandType = commandKeywordsMap.get(
+    keyword.toLowerCase() as CommandKeyword
+  );
   return commandType
     ? [commandType, CommandDefinitions[commandType]]
     : undefined;
