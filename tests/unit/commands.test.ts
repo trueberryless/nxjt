@@ -31,6 +31,12 @@ describe.each(Object.keys(CommandDefinitions) as CommandType[])(
       expect(parseCommandStr(keyword)).toMatchObject({ type });
     });
 
+    test("ignores the case of the keyword", () => {
+      expect(
+        parseCommandStr(`${keyword.toUpperCase()} FACET_INFO`)
+      ).toMatchObject({ type, query: "FACET_INFO" });
+    });
+
     test("trims command strings", () => {
       expect(parseCommandStr(`  ${keyword}  `)).toMatchObject({ type });
     });
